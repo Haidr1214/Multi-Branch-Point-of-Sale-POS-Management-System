@@ -1,0 +1,13 @@
+# Copy this file to config/database.properties and fill in your MySQL login.
+# config/database.properties is git-ignored, so your password never gets committed.
+
+# The schema "pos_db" is created automatically on first start.
+db.url=jdbc:mysql://localhost:3306/pos_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&connectTimeout=3000
+db.user=root
+db.password=
+
+# hibernate (default) or jdbc. If Hibernate fails to start the app falls back to JDBC on its own.
+db.persistence=hibernate
+
+# true = load demo branches, users, products and 30 days of sales on first run
+db.seed.demo=true

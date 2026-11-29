@@ -1,0 +1,20 @@
+# Maven / build
+target/
+*.class
+
+# Local configuration (contains the database password)
+config/database.properties
+
+# Runtime data
+/data/
+*.ser
+hs_err_pid*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
