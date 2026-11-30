@@ -15,7 +15,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <javafx.version>17.0.10</javafx.version>
         <hibernate.version>6.4.4.Final</hibernate.version>
-        <mysql.version>8.3.0</mysql.version>
+        <mysql.version>9.0.0</mysql.version>
         <jbcrypt.version>0.4</jbcrypt.version>
         <junit.version>5.10.2</junit.version>
         <jacoco.version>0.8.11</jacoco.version>
@@ -102,6 +102,11 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>com.pos.Launcher</mainClass>
+                    <options>
+                        <option>-Xms64m</option>
+                        <option>-Xmx512m</option>
+                        <option>-XX:+UseSerialGC</option>
+                    </options>
                 </configuration>
             </plugin>
 
