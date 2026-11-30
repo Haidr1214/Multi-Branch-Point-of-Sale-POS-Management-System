@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import com.pos.presentation.util.HeaderBar?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.presentation.controller.ProductController" styleClass="pos-container">
+  <top>
+    <VBox>
+      <HeaderBar title="Products &amp; Stock" showBack="true"/>
+      <HBox fx:id="offlineBanner" spacing="12" alignment="CENTER_LEFT" visible="false" managed="false"
+            style="-fx-background-color: #fef3c7; -fx-padding: 10 24; -fx-border-color: #fcd34d; -fx-border-width: 0 0 1 0;">
+        <Label fx:id="offlineLabel" text="" style="-fx-text-fill: #92400e; -fx-font-weight: 600;"/>
+        <Button fx:id="syncButton" text="Upload offline data" onAction="#onSync" styleClass="btn,btn-primary" style="-fx-padding: 6 14;"/>
+      </HBox>
+    </VBox>
+  </top>
+  <center>
+    <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10 24 0 24;">
+      <tabs>
+        <Tab text="Products">
+          <HBox spacing="20" style="-fx-padding: 16 0 16 0;">
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+              <HBox spacing="10">
+                <TextField fx:id="searchField" promptText="Search by name, ID or category" styleClass="form-field" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="filterCombo" prefWidth="190"/>
+              </HBox>
+              <TableView fx:id="productTable" styleClass="pos-table" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns>
+                  <TableColumn fx:id="idCol" text="ID" prefWidth="70"/>
+                  <TableColumn fx:id="nameCol" text="Name" prefWidth="190"/>
+                  <TableColumn fx:id="catCol" text="Category" prefWidth="120"/>
+                  <TableColumn fx:id="costCol" text="Cost" prefWidth="80"/>
+                  <TableColumn fx:id="priceCol" text="Sale price" prefWidth="90"/>
+                  <TableColumn fx:id="marginCol" text="Margin" prefWidth="80"/>
+                </columns>
+              </TableView>
+            </VBox>
+            <ScrollPane fitToWidth="true" prefWidth="350" minWidth="350" hbarPolicy="NEVER" style="-fx-background-color: transparent;">
+              <VBox styleClass="pos-card,compact-form" spacing="6">
+                <Label fx:id="formTitle" text="Add product" styleClass="title-md" style="-fx-font-size: 20px;"/>
+        <Label text="Product ID" styleClass="caption"/><TextField fx:id="idField" promptText="e.g. P040" styleClass="form-field"/>
+        <Label text="Name" styleClass="caption"/><TextField fx:id="nameField" promptText="Product name" styleClass="form-field"/>
+                <Label text="Category" styleClass="caption"/>
+                <HBox spacing="6"><ComboBox fx:id="categoryCombo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/></HBox>
+                <HBox spacing="6"><TextField fx:id="newCategoryField" promptText="New category" styleClass="form-field" HBox.hgrow="ALWAYS"/>
+                  <Button text="+" onAction="#onAddCategory" styleClass="btn,btn-outline" style="-fx-padding: 8 14;"/></HBox>
+        <Label text="Original (cost) price" styleClass="caption"/><TextField fx:id="costField" promptText="0.00" styleClass="form-field"/>
+        <Label text="Sale price" styleClass="caption"/><TextField fx:id="priceField" promptText="0.00" styleClass="form-field"/>
+        <Label text="Price by unit" styleClass="caption"/><TextField fx:id="unitField" promptText="0.00" styleClass="form-field"/>
+        <Label text="Price by carton" styleClass="caption"/><TextField fx:id="cartonField" promptText="0.00" styleClass="form-field"/>
+        <Label text="Opening stock in my branch (new products)" styleClass="caption"/><TextField fx:id="qtyField" promptText="0" styleClass="form-field"/>
+                <Button fx:id="addButton" text="Add product" onAction="#onAdd" styleClass="btn,btn-primary" maxWidth="Infinity"/>
+                <Button fx:id="updateButton" text="Save changes" onAction="#onUpdate" styleClass="btn,btn-success" maxWidth="Infinity" disable="true"/>
+                <HBox spacing="8">
+                  <Button text="Clear" onAction="#onClear" styleClass="btn,btn-outline" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                  <Button fx:id="deleteButton" text="Delete" onAction="#onDelete" styleClass="btn,btn-danger" disable="true"/>
+                </HBox>
+              </VBox>
+            </ScrollPane>
+          </HBox>
+        </Tab>
+        <Tab text="Branch stock">
+          <HBox spacing="20" style="-fx-padding: 16 0 16 0;">
+            <TableView fx:id="stockTable" styleClass="pos-table" HBox.hgrow="ALWAYS">
+              <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+              <columns>
+                <TableColumn fx:id="stIdCol" text="ID" prefWidth="70"/>
+                <TableColumn fx:id="stNameCol" text="Product" prefWidth="210"/>
+                <TableColumn fx:id="stCatCol" text="Category" prefWidth="120"/>
+                <TableColumn fx:id="stQtyCol" text="In stock" prefWidth="90"/>
+                <TableColumn fx:id="stThrCol" text="Alert at" prefWidth="80"/>
+                <TableColumn fx:id="stStatusCol" text="Status" prefWidth="110"/>
+              </columns>
+            </TableView>
+            <VBox styleClass="pos-card" spacing="8" prefWidth="320" minWidth="320" alignment="TOP_LEFT">
+              <Label text="Update stock" styleClass="title-md" style="-fx-font-size: 20px;"/>
+              <Label fx:id="stockSelected" text="Select a product in the table" styleClass="body-md" wrapText="true"/>
+              <Label text="Type" styleClass="caption"/><ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+              <Label text="Quantity (use a negative number to remove stock in an adjustment)" styleClass="caption" wrapText="true"/>
+              <TextField fx:id="deltaField" promptText="e.g. 24" styleClass="form-field"/>
+              <Button text="Apply" onAction="#onApplyStock" styleClass="btn,btn-primary" maxWidth="Infinity"/>
+            </VBox>
+          </HBox>
+        </Tab>
+        <Tab text="Stock activity">
+          <VBox style="-fx-padding: 16 0 16 0;">
+            <TableView fx:id="moveTable" styleClass="pos-table" VBox.vgrow="ALWAYS">
+              <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+              <columns>
+                <TableColumn fx:id="mvTimeCol" text="Time" prefWidth="170"/>
+                <TableColumn fx:id="mvProductCol" text="Product" prefWidth="220"/>
+                <TableColumn fx:id="mvTypeCol" text="Type" prefWidth="110"/>
+                <TableColumn fx:id="mvQtyCol" text="Change" prefWidth="90"/>
+                <TableColumn fx:id="mvByCol" text="By" prefWidth="160"/>
+              </columns>
+            </TableView>
+          </VBox>
+        </Tab>
+      </tabs>
+    </TabPane>
+  </center>
+</BorderPane>
