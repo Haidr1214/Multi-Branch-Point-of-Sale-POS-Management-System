@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import com.pos.presentation.util.HeaderBar?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.presentation.controller.BranchManagerDashboardController" styleClass="pos-container">
+  <top><HeaderBar title="Branch Manager Dashboard" showBack="false"/></top>
+  <center>
+    <VBox spacing="24" style="-fx-padding: 30;">
+      <Label fx:id="welcomeLabel" text="Welcome" styleClass="title-lg"/>
+      <HBox spacing="20">
+      <VBox styleClass="pos-card" spacing="4" prefWidth="260"><Label fx:id="revenueLabel" text="-" styleClass="title-lg"/><Label text="Today's revenue" styleClass="caption"/></VBox>
+      <VBox styleClass="pos-card" spacing="4" prefWidth="260"><Label fx:id="lowStockLabel" text="-" styleClass="title-lg"/><Label text="Low-stock products" styleClass="caption"/></VBox>
+      <VBox styleClass="pos-card" spacing="4" prefWidth="260"><Label fx:id="staffLabel" text="-" styleClass="title-lg"/><Label text="Staff in this branch" styleClass="caption"/></VBox>
+      </HBox>
+      <HBox spacing="20">
+      <VBox styleClass="pos-card" alignment="CENTER" spacing="10" prefWidth="250" prefHeight="200" onMouseClicked="#onStaff" style="-fx-cursor: hand;">
+        <ImageView fitWidth="72" fitHeight="72" preserveRatio="true"><image><Image url="@../images/clerk.png"/></image></ImageView>
+        <Label text="Staff" styleClass="title-md" style="-fx-font-size: 18px;"/>
+        <Label text="Add, edit and remove cashiers and data entry operators" styleClass="caption" wrapText="true" maxWidth="200" textAlignment="CENTER"/>
+      </VBox>
+      <VBox styleClass="pos-card" alignment="CENTER" spacing="10" prefWidth="250" prefHeight="200" onMouseClicked="#onVendors" style="-fx-cursor: hand;">
+        <ImageView fitWidth="72" fitHeight="72" preserveRatio="true"><image><Image url="@../images/vendors.png"/></image></ImageView>
+        <Label text="Vendors" styleClass="title-md" style="-fx-font-size: 18px;"/>
+        <Label text="Supplier records and the products they supply" styleClass="caption" wrapText="true" maxWidth="200" textAlignment="CENTER"/>
+      </VBox>
+      <VBox styleClass="pos-card" alignment="CENTER" spacing="10" prefWidth="250" prefHeight="200" onMouseClicked="#onReports" style="-fx-cursor: hand;">
+        <ImageView fitWidth="72" fitHeight="72" preserveRatio="true"><image><Image url="@../images/reports.png"/></image></ImageView>
+        <Label text="Sales &amp; Inventory" styleClass="title-md" style="-fx-font-size: 18px;"/>
+        <Label text="Branch sales, stock levels and low-stock alerts" styleClass="caption" wrapText="true" maxWidth="200" textAlignment="CENTER"/>
+      </VBox>
+      </HBox>
+    </VBox>
+  </center>
+</BorderPane>
