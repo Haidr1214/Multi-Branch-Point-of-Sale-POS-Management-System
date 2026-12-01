@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import com.pos.presentation.util.HeaderBar?>
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.presentation.controller.LoginController" styleClass="pos-container">
+  <VBox styleClass="pos-card" alignment="CENTER" spacing="14" maxWidth="420" maxHeight="560">
+    <ImageView fx:id="roleIcon" fitWidth="90" fitHeight="90" preserveRatio="true"/>
+    <Label fx:id="titleLabel" text="Sign in" styleClass="title-md"/>
+    <Label fx:id="subtitleLabel" text="" styleClass="caption"/>
+    <VBox spacing="6" maxWidth="340">
+      <Label text="Username" styleClass="caption"/>
+      <TextField fx:id="usernameField" promptText="Enter your username" styleClass="form-field"/>
+      <Label text="Password" styleClass="caption"/>
+      <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="form-field" onAction="#onLogin"/>
+    </VBox>
+    <Label fx:id="errorLabel" wrapText="true" maxWidth="340" styleClass="alert-error" visible="false" managed="false"/>
+    <Button fx:id="loginButton" text="Sign in" onAction="#onLogin" styleClass="btn,btn-primary" prefWidth="340" defaultButton="true"/>
+    <Button text="Back" onAction="#onBack" styleClass="btn,btn-outline" prefWidth="340"/>
+  </VBox>
+</StackPane>

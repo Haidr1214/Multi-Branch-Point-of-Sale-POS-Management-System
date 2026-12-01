@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import com.pos.presentation.util.HeaderBar?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.presentation.controller.ManagerCreationController" styleClass="pos-container">
+  <top><HeaderBar title="Branch Managers" showBack="true"/></top>
+  <center>
+    <HBox spacing="20" style="-fx-padding: 24;">
+      <VBox styleClass="pos-card" spacing="8" prefWidth="360" minWidth="360">
+        <Label text="Create a Branch Manager" styleClass="title-md" style="-fx-font-size: 20px;"/>
+      <Label text="Full name" styleClass="caption"/><TextField fx:id="nameField" promptText="Full name" styleClass="form-field"/>
+      <Label text="Username" styleClass="caption"/><TextField fx:id="usernameField" promptText="Login name" styleClass="form-field"/>
+      <Label text="Email" styleClass="caption"/><TextField fx:id="emailField" promptText="name@company.com" styleClass="form-field"/>
+        <Label text="Password (min 6 characters)" styleClass="caption"/><PasswordField fx:id="passwordField" styleClass="form-field"/>
+      <Label text="Monthly salary" styleClass="caption"/><TextField fx:id="salaryField" promptText="0" styleClass="form-field"/>
+        <Label text="Branch" styleClass="caption"/><ComboBox fx:id="branchCombo" maxWidth="Infinity" styleClass="form-field"/>
+        <Button text="Create manager" onAction="#onCreate" styleClass="btn,btn-primary" maxWidth="Infinity"/>
+      </VBox>
+      <VBox spacing="12" HBox.hgrow="ALWAYS">
+        <TableView fx:id="managerTable" styleClass="pos-table" VBox.vgrow="ALWAYS">
+          <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+          <columns>
+            <TableColumn fx:id="nameCol" text="Name" prefWidth="190"/>
+            <TableColumn fx:id="userCol" text="Username" prefWidth="150"/>
+            <TableColumn fx:id="emailCol" text="Email" prefWidth="210"/>
+            <TableColumn fx:id="branchCol" text="Branch" prefWidth="100"/>
+          </columns>
+        </TableView>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="pos-card">
+          <Label text="Reassign selected manager to:" styleClass="body-md"/>
+          <ComboBox fx:id="reassignCombo" prefWidth="240"/>
+          <Button text="Reassign" onAction="#onReassign" styleClass="btn,btn-success"/>
+          <Button text="Delete manager" onAction="#onDelete" styleClass="btn,btn-danger"/>
+        </HBox>
+      </VBox>
+    </HBox>
+  </center>
+</BorderPane>
