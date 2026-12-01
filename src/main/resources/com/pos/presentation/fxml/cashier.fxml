@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import com.pos.presentation.util.HeaderBar?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.presentation.controller.CashierController" styleClass="pos-container">
+  <top><HeaderBar title="Point of Sale" showBack="false"/></top>
+  <center>
+    <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10 24 0 24;">
+      <tabs>
+        <Tab text="New sale">
+          <HBox spacing="20" style="-fx-padding: 16 0 16 0;">
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+              <TextField fx:id="searchField" promptText="Search products by name, ID or category" styleClass="form-field"/>
+              <ScrollPane fitToHeight="true" hbarPolicy="NEVER" vbarPolicy="NEVER" prefHeight="58" minHeight="58" style="-fx-background-color: transparent;">
+                <HBox fx:id="categoryBox" spacing="8" alignment="CENTER_LEFT"/>
+              </ScrollPane>
+              <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" hbarPolicy="NEVER" style="-fx-background-color: transparent;">
+                <FlowPane fx:id="productGrid" hgap="14" vgap="14" style="-fx-padding: 4;"/>
+              </ScrollPane>
+            </VBox>
+            <VBox styleClass="pos-card" spacing="10" prefWidth="430" minWidth="430">
+              <Label text="Current sale" styleClass="title-md" style="-fx-font-size: 20px;"/>
+              <TableView fx:id="cartTable" VBox.vgrow="ALWAYS" styleClass="pos-table">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns>
+                  <TableColumn fx:id="cartNameCol" text="Item" prefWidth="170"/>
+                  <TableColumn fx:id="cartQtyCol" text="Qty" prefWidth="45"/>
+                  <TableColumn fx:id="cartPriceCol" text="Price" prefWidth="70"/>
+                  <TableColumn fx:id="cartTotalCol" text="Total" prefWidth="75"/>
+                </columns>
+              </TableView>
+              <HBox spacing="8">
+                <Button text="+" onAction="#onIncrease" styleClass="btn,btn-outline" style="-fx-padding: 6 16;"/>
+                <Button text="-" onAction="#onDecrease" styleClass="btn,btn-outline" style="-fx-padding: 6 16;"/>
+                <Button text="Remove" onAction="#onRemove" styleClass="btn,btn-outline" style="-fx-padding: 6 16;"/>
+                <Button text="Clear" onAction="#onClear" styleClass="btn,btn-outline" style="-fx-padding: 6 16;"/>
+              </HBox>
+              <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Discount %" styleClass="body-md"/>
+                <TextField fx:id="discountField" text="0" prefWidth="80"/>
+              </HBox>
+              <VBox styleClass="cart-total" spacing="4">
+                <HBox><Label text="Subtotal" styleClass="body-md" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="subtotalLabel" text="0.00" styleClass="body-md"/></HBox>
+                <HBox><Label text="Discount" styleClass="body-md" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="discountLabel" text="0.00" styleClass="body-md"/></HBox>
+                <HBox><Label fx:id="taxTitle" text="Tax" styleClass="body-md" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="taxLabel" text="0.00" styleClass="body-md"/></HBox>
+                <HBox><Label text="TOTAL" styleClass="title-md" style="-fx-font-size: 20px;" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="totalLabel" text="0.00" styleClass="price-display"/></HBox>
+              </VBox>
+              <Button fx:id="checkoutButton" text="Checkout" onAction="#onCheckout" styleClass="btn,btn-success" maxWidth="Infinity" style="-fx-font-size: 16px;"/>
+            </VBox>
+          </HBox>
+        </Tab>
+        <Tab text="Sales transactions" fx:id="transactionsTab">
+          <HBox spacing="20" style="-fx-padding: 16 0 16 0;">
+            <TableView fx:id="salesTable" styleClass="pos-table" HBox.hgrow="ALWAYS">
+              <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+              <columns>
+                <TableColumn fx:id="saleIdCol" text="Receipt"/>
+                <TableColumn fx:id="saleDateCol" text="Date"/>
+                <TableColumn fx:id="saleItemsCol" text="Items"/>
+                <TableColumn fx:id="saleTotalCol" text="Total"/>
+              </columns>
+            </TableView>
+            <VBox styleClass="pos-card" spacing="8" prefWidth="420" minWidth="420">
+              <Label text="Receipt" styleClass="title-md" style="-fx-font-size: 20px;"/>
+              <TextArea fx:id="receiptArea" editable="false" VBox.vgrow="ALWAYS" style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+            </VBox>
+          </HBox>
+        </Tab>
+      </tabs>
+    </TabPane>
+  </center>
+</BorderPane>

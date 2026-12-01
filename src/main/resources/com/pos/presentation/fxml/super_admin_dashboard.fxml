@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import com.pos.presentation.util.HeaderBar?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.presentation.controller.SuperAdminDashboardController" styleClass="pos-container">
+  <top><HeaderBar title="Super Admin Dashboard" showBack="false"/></top>
+  <center>
+    <VBox spacing="24" style="-fx-padding: 30;">
+      <Label fx:id="welcomeLabel" text="Welcome" styleClass="title-lg"/>
+      <HBox spacing="20">
+      <VBox styleClass="pos-card" spacing="4" prefWidth="260"><Label fx:id="branchCount" text="-" styleClass="title-lg"/><Label text="Branches (active / total)" styleClass="caption"/></VBox>
+      <VBox styleClass="pos-card" spacing="4" prefWidth="260"><Label fx:id="staffCount" text="-" styleClass="title-lg"/><Label text="User accounts" styleClass="caption"/></VBox>
+      <VBox styleClass="pos-card" spacing="4" prefWidth="260"><Label fx:id="revenueLabel" text="-" styleClass="title-lg"/><Label text="Revenue, last 30 days (all branches)" styleClass="caption"/></VBox>
+      </HBox>
+      <HBox spacing="20">
+      <VBox styleClass="pos-card" alignment="CENTER" spacing="10" prefWidth="250" prefHeight="200" onMouseClicked="#onBranches" style="-fx-cursor: hand;">
+        <ImageView fitWidth="72" fitHeight="72" preserveRatio="true"><image><Image url="@../images/branch.png"/></image></ImageView>
+        <Label text="Manage Branches" styleClass="title-md" style="-fx-font-size: 18px;"/>
+        <Label text="Create, edit, activate and deactivate branches" styleClass="caption" wrapText="true" maxWidth="200" textAlignment="CENTER"/>
+      </VBox>
+      <VBox styleClass="pos-card" alignment="CENTER" spacing="10" prefWidth="250" prefHeight="200" onMouseClicked="#onManagers" style="-fx-cursor: hand;">
+        <ImageView fitWidth="72" fitHeight="72" preserveRatio="true"><image><Image url="@../images/Manager-icon.png"/></image></ImageView>
+        <Label text="Branch Managers" styleClass="title-md" style="-fx-font-size: 18px;"/>
+        <Label text="Create managers and assign them to branches" styleClass="caption" wrapText="true" maxWidth="200" textAlignment="CENTER"/>
+      </VBox>
+      <VBox styleClass="pos-card" alignment="CENTER" spacing="10" prefWidth="250" prefHeight="200" onMouseClicked="#onUsers" style="-fx-cursor: hand;">
+        <ImageView fitWidth="72" fitHeight="72" preserveRatio="true"><image><Image url="@../images/password.png"/></image></ImageView>
+        <Label text="User Accounts" styleClass="title-md" style="-fx-font-size: 18px;"/>
+        <Label text="View and manage every account" styleClass="caption" wrapText="true" maxWidth="200" textAlignment="CENTER"/>
+      </VBox>
+      <VBox styleClass="pos-card" alignment="CENTER" spacing="10" prefWidth="250" prefHeight="200" onMouseClicked="#onReports" style="-fx-cursor: hand;">
+        <ImageView fitWidth="72" fitHeight="72" preserveRatio="true"><image><Image url="@../images/reports.png"/></image></ImageView>
+        <Label text="Reports" styleClass="title-md" style="-fx-font-size: 18px;"/>
+        <Label text="Organization-wide sales and stock" styleClass="caption" wrapText="true" maxWidth="200" textAlignment="CENTER"/>
+      </VBox>
+      </HBox>
+    </VBox>
+  </center>
+</BorderPane>
