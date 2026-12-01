@@ -9,14 +9,14 @@ Built with Java 17, JavaFX, JDBC and Hibernate on a **three-layer architecture**
 **Project:** Multi-Branch POS Management System (Phase 2: layered architecture)
 
 ## Contributors
-| Name | Roll Number | GitHub |
-|---|---|---|
-| Rana Ahsan Ahmad | 22L-7895 | _add link_ |
-| Ammar Haider | 22L-7985 | _add link_ |
-| Haider Khan | 22L-3000 | _add link_ |
+| Name | Roll Number |
+|---|---|
+| Rana Ahsan Ahmad | 22L-7895 |
+| Ammar Haider | 22L-7985 | 
+| Haider Khan | 22L-3000 | 
 
 ## Demo
-Demo video (2 min): _add link here_
+Demo video (2 min)
 
 ## Screenshots
 | | |
