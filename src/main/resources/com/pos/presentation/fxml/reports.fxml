@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import com.pos.presentation.util.HeaderBar?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.presentation.controller.ReportsController" styleClass="pos-container">
+  <top><HeaderBar title="Reports &amp; Analytics" showBack="true"/></top>
+  <center>
+    <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10 24 0 24;">
+      <tabs>
+        <Tab text="Sales">
+          <VBox spacing="12" style="-fx-padding: 16 0 16 0;">
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="pos-card" style="-fx-padding: 12 16;">
+              <Label text="Period" styleClass="body-md"/><ComboBox fx:id="typeCombo" prefWidth="130"/>
+              <HBox fx:id="branchBox" spacing="10" alignment="CENTER_LEFT"><Label text="Branch" styleClass="body-md"/><ComboBox fx:id="branchCombo" prefWidth="210"/></HBox>
+              <Label fx:id="fromLabel" text="From" styleClass="body-md"/><DatePicker fx:id="fromPicker" prefWidth="140"/>
+              <Label fx:id="toLabel" text="To" styleClass="body-md"/><DatePicker fx:id="toPicker" prefWidth="140"/>
+              <Button text="Generate" onAction="#onGenerateSales" styleClass="btn,btn-primary" style="-fx-padding: 8 18;"/>
+              <Region HBox.hgrow="ALWAYS"/>
+              <Button text="Save snapshot" onAction="#onSaveReport" styleClass="btn,btn-outline" style="-fx-padding: 8 14;"/>
+              <Button text="Load snapshot" onAction="#onLoadReport" styleClass="btn,btn-outline" style="-fx-padding: 8 14;"/>
+            </HBox>
+            <HBox spacing="14">
+              <VBox styleClass="pos-card" spacing="2" HBox.hgrow="ALWAYS" style="-fx-padding: 12 18;"><Label fx:id="revenueLabel" text="-" styleClass="title-md"/><Label text="Revenue (incl. tax)" styleClass="caption"/></VBox>
+              <VBox styleClass="pos-card" spacing="2" HBox.hgrow="ALWAYS" style="-fx-padding: 12 18;"><Label fx:id="profitLabel" text="-" styleClass="title-md"/><Label text="Profit (before tax)" styleClass="caption"/></VBox>
+              <VBox styleClass="pos-card" spacing="2" HBox.hgrow="ALWAYS" style="-fx-padding: 12 18;"><Label fx:id="countLabel" text="-" styleClass="title-md"/><Label text="Sales" styleClass="caption"/></VBox>
+              <VBox styleClass="pos-card" spacing="2" HBox.hgrow="ALWAYS" style="-fx-padding: 12 18;"><Label fx:id="avgLabel" text="-" styleClass="title-md"/><Label text="Average sale" styleClass="caption"/></VBox>
+            </HBox>
+            <Label fx:id="periodLabel" text="" styleClass="caption"/>
+            <HBox spacing="14" VBox.vgrow="ALWAYS">
+              <BarChart fx:id="salesChart" legendVisible="false" animated="false" title="Revenue per day" prefWidth="400" minWidth="320">
+                <xAxis><CategoryAxis/></xAxis><yAxis><NumberAxis/></yAxis>
+              </BarChart>
+              <TableView fx:id="salesTable" styleClass="pos-table" HBox.hgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns>
+                  <TableColumn fx:id="sIdCol" text="Receipt" prefWidth="170"/>
+                  <TableColumn fx:id="sDateCol" text="Date" prefWidth="130"/>
+                  <TableColumn fx:id="sBranchCol" text="Branch" prefWidth="70"/>
+                  <TableColumn fx:id="sCashierCol" text="Cashier" prefWidth="120"/>
+                  <TableColumn fx:id="sTotalCol" text="Total" prefWidth="90"/>
+                </columns>
+              </TableView>
+            </HBox>
+          </VBox>
+        </Tab>
+        <Tab text="Inventory">
+          <VBox spacing="12" style="-fx-padding: 16 0 16 0;">
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="pos-card" style="-fx-padding: 12 16;">
+              <HBox fx:id="invBranchBox" spacing="10" alignment="CENTER_LEFT"><Label text="Branch" styleClass="body-md"/><ComboBox fx:id="invBranchCombo" prefWidth="210"/></HBox>
+              <CheckBox fx:id="lowOnlyCheck" text="Low stock only"/>
+              <Button text="Refresh" onAction="#onGenerateInventory" styleClass="btn,btn-primary" style="-fx-padding: 8 18;"/>
+              <Label fx:id="invSummary" text="" styleClass="body-md"/>
+              <Region HBox.hgrow="ALWAYS"/>
+              <Button text="Save snapshot" onAction="#onSaveInventory" styleClass="btn,btn-outline" style="-fx-padding: 8 14;"/>
+            </HBox>
+            <TableView fx:id="invTable" styleClass="pos-table" VBox.vgrow="ALWAYS">
+              <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+              <columns>
+                <TableColumn fx:id="iBranchCol" text="Branch"/>
+                <TableColumn fx:id="iIdCol" text="ID"/>
+                <TableColumn fx:id="iNameCol" text="Product"/>
+                <TableColumn fx:id="iCatCol" text="Category"/>
+                <TableColumn fx:id="iQtyCol" text="In stock"/>
+                <TableColumn fx:id="iThrCol" text="Alert at"/>
+                <TableColumn fx:id="iValueCol" text="Stock value (cost)"/>
+                <TableColumn fx:id="iStatusCol" text="Status"/>
+              </columns>
+            </TableView>
+          </VBox>
+        </Tab>
+        <Tab fx:id="perfTab" text="Branch performance">
+          <VBox spacing="12" style="-fx-padding: 16 0 16 0;">
+            <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Revenue of every branch over the last 30 days" styleClass="body-md"/>
+              <Button text="Refresh" onAction="#onLoadPerformance" styleClass="btn,btn-primary" style="-fx-padding: 8 18;"/></HBox>
+            <HBox spacing="14" VBox.vgrow="ALWAYS">
+              <BarChart fx:id="perfChart" legendVisible="false" animated="false" title="Revenue by branch" prefWidth="560">
+                <xAxis><CategoryAxis/></xAxis><yAxis><NumberAxis/></yAxis>
+              </BarChart>
+              <TableView fx:id="perfTable" styleClass="pos-table" HBox.hgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns>
+                  <TableColumn fx:id="pBranchCol" text="Branch"/>
+                  <TableColumn fx:id="pCountCol" text="Sales"/>
+                  <TableColumn fx:id="pRevenueCol" text="Revenue"/>
+                  <TableColumn fx:id="pShareCol" text="Share"/>
+                </columns>
+              </TableView>
+            </HBox>
+          </VBox>
+        </Tab>
+        <Tab text="Settings">
+          <VBox styleClass="pos-card" spacing="8" maxWidth="440" style="-fx-padding: 20;">
+            <Label text="Application settings" styleClass="title-md" style="-fx-font-size: 20px;"/>
+            <Label text="Tax rate (%)" styleClass="caption"/><TextField fx:id="taxField" styleClass="form-field"/>
+            <Label text="Default low-stock threshold (units)" styleClass="caption"/><TextField fx:id="thresholdField" styleClass="form-field"/>
+            <Label text="Currency symbol" styleClass="caption"/><TextField fx:id="currencyField" styleClass="form-field"/>
+            <Button text="Apply settings" onAction="#onApplySettings" styleClass="btn,btn-primary" maxWidth="Infinity"/>
+            <HBox spacing="8">
+              <Button text="Save settings snapshot" onAction="#onSaveSettings" styleClass="btn,btn-outline" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+              <Button text="Restore snapshot" onAction="#onLoadSettings" styleClass="btn,btn-outline" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+          </VBox>
+        </Tab>
+      </tabs>
+    </TabPane>
+  </center>
+</BorderPane>
